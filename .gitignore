@@ -1,6 +1,4 @@
 .shake/
-.stack-work/
-stack.yaml.lock
 result*
 /out/
 /tmp/

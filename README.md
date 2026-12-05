@@ -20,10 +20,10 @@ git clone https://github.com/NorfairKing/intray.git --recursive
 A flake is provided in `flake.nix`.
 
 
-#### With stack
+#### With cabal
 
 ``` shell
-stack install intray
+cabal install intray-cli
 ```
 
 ## Configuration

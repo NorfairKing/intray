@@ -1,2 +1,12 @@
-packages: */*.cabal
+packages:
+  intray-api
+  intray-api-gen
+  intray-cli
+  intray-cli-data
+  intray-client
+  intray-notification
+
+program-options
+  ghc-options: -Wall -Wincomplete-uni-patterns -Wincomplete-record-updates -Wpartial-fields -Widentities -Wredundant-constraints -Wcpp-undef -O0 -Wunused-packages
+
 test-show-details: direct
