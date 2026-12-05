@@ -3,9 +3,38 @@
 # intray-cli:test/Intray/Cli/OptParseSpec.hs:14
 # To update this it, run the test with --golden-reset
 { lib }:
-{
+let
+  definedSubmodule = required: declarations: definedType required (lib.types.submodule {
+    options = declarations;
+  });
+  definedType = required: submodule: submodule // {
+    emptyValue = { };
+    functor = submodule.functor // {
+      name = "definedSubmodule";
+    };
+    merge = submodule.merge // {
+      v2 = args: let
+        configValue = name: lib.getAttr name merged.value;
+        isDefined = name: (lib.getAttr name options).isDefined;
+        merged = submodule.merge.v2 args;
+        options = merged.valueMeta.configuration.options;
+        requiredValue = name: if isDefined name then configValue name else throw (lib.concatStrings [
+          "The option `"
+          (lib.showOption (lib.getAttr name options).loc)
+          "' is required but was not defined."
+        ]);
+      in
+      merged // {
+        value = lib.genAttrs required requiredValue // lib.genAttrs (lib.filter isDefined (lib.attrNames (lib.removeAttrs options ["_module"]))) configValue;
+      };
+    };
+    substSubModules = modules: definedType required (submodule.substSubModules modules);
+    typeMerge = _: null;
+  };
+in
+definedSubmodule [] {
   auto-open = lib.mkOption {
-    default = null;
+    defaultText = lib.literalMD "Unspecified, interpreted as `\"xdg-open\"`";
     description = "How to auto-open";
     type = lib.types.nullOr (lib.types.oneOf [
       lib.types.bool
@@ -13,17 +42,17 @@
     ]);
   };
   cache-dir = lib.mkOption {
-    default = null;
+    defaultText = lib.literalMD "Unspecified";
     description = "directory to store cache information. You can remove this directory as necessary.";
     type = lib.types.nullOr lib.types.str;
   };
   data-dir = lib.mkOption {
-    default = null;
+    defaultText = lib.literalMD "Unspecified";
     description = "directory to store data information. Removing this directory could lead to data loss.";
     type = lib.types.nullOr lib.types.str;
   };
   log-level = lib.mkOption {
-    default = null;
+    defaultText = lib.literalMD "Unspecified, interpreted as `\"Info\"`";
     description = "minimal severity for log message";
     type = lib.types.nullOr (lib.types.enum [
       "Debug"
@@ -33,17 +62,17 @@
     ]);
   };
   password = lib.mkOption {
-    default = null;
+    defaultText = lib.literalMD "Unspecified";
     description = "Password";
     type = lib.types.nullOr lib.types.str;
   };
   password-file = lib.mkOption {
-    default = null;
+    defaultText = lib.literalMD "Unspecified";
     description = "Password";
     type = lib.types.nullOr lib.types.str;
   };
   sync-strategy = lib.mkOption {
-    default = null;
+    defaultText = lib.literalMD "Unspecified, interpreted as `\"AlwaysSync\"`";
     description = "sync strategy for non-sync commands.";
     type = lib.types.nullOr (lib.types.enum [
       "NeverSync"
@@ -51,12 +80,12 @@
     ]);
   };
   url = lib.mkOption {
-    default = null;
+    defaultText = lib.literalMD "Unspecified";
     description = "api url of the intray server.";
     type = lib.types.nullOr lib.types.str;
   };
   username = lib.mkOption {
-    default = null;
+    defaultText = lib.literalMD "Unspecified";
     description = "Username";
     type = lib.types.nullOr lib.types.str;
   };

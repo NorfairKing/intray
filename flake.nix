@@ -5,7 +5,7 @@
     extra-trusted-public-keys = "intray.cachix.org-1:qD7I/NQLia2iy6cbzZvFuvn09iuL4AkTmHvjxrQlccQ=";
   };
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-26.11";
     pre-commit-hooks.url = "github:cachix/pre-commit-hooks.nix";
     haskell-dependency-graph-nix.url = "github:NorfairKing/haskell-dependency-graph-nix";
     haskell-dependency-graph-nix.inputs.nixpkgs.follows = "nixpkgs";
@@ -14,6 +14,16 @@
     weeder-nix.flake = false;
     opt-env-conf.url = "github:NorfairKing/opt-env-conf";
     opt-env-conf.flake = false;
+    autodocodec.url = "github:NorfairKing/autodocodec";
+    autodocodec.flake = false;
+    safe-coloured-text.url = "github:NorfairKing/safe-coloured-text";
+    safe-coloured-text.flake = false;
+    validity.url = "github:NorfairKing/validity";
+    validity.flake = false;
+    fast-myers-diff.url = "github:NorfairKing/fast-myers-diff";
+    fast-myers-diff.flake = false;
+    sydtest.url = "github:NorfairKing/sydtest";
+    sydtest.flake = false;
     dekking.url = "github:NorfairKing/dekking";
     dekking.flake = false;
   };
@@ -25,6 +35,11 @@
     , haskell-dependency-graph-nix
     , weeder-nix
     , opt-env-conf
+    , autodocodec
+    , safe-coloured-text
+    , validity
+    , fast-myers-diff
+    , sydtest
     , dekking
     }:
     let
@@ -35,6 +50,11 @@
         overlays = [
           self.overlays.${system}
           (import (opt-env-conf + "/nix/overlay.nix"))
+          (import (autodocodec + "/nix/overlay.nix"))
+          (import (safe-coloured-text + "/nix/overlay.nix"))
+          (import (validity + "/nix/overlay.nix"))
+          (import (fast-myers-diff + "/nix/overlay.nix"))
+          (import (sydtest + "/nix/overlay.nix"))
           (import (dekking + "/nix/overlay.nix"))
           (import (weeder-nix + "/nix/overlay.nix"))
         ];
@@ -48,7 +68,11 @@
         # static = pkgsMusl.intrayRelease;
         dynamic = pkgs.intrayRelease;
       };
-      apps.${system}.default = { type = "app"; program = "${pkgs.intrayReleasePackages.intray-cli}/bin/intray"; };
+      apps.${system}.default = {
+        type = "app";
+        program = "${pkgs.intrayReleasePackages.intray-cli}/bin/intray";
+        meta.description = "The intray command-line interface";
+      };
       lib.${system}.intrayNotification = pkgs.intrayNotification;
       checks.${system} = {
         release = self.packages.${system}.default;

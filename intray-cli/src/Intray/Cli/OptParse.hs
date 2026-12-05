@@ -180,12 +180,14 @@ instance HasParser AutoOpen where
         setting
           [ help "How to auto-open",
             confWith "auto-open" $
-              ( \case
-                  Left False -> DontAutoOpen
-                  Left True -> AutoOpenWith "xdg-open"
-                  Right ao -> ao
-              )
-                <$> eitherCodec codec codec,
+              dimapCodec
+                ( \case
+                    Left False -> DontAutoOpen
+                    Left True -> AutoOpenWith "xdg-open"
+                    Right ao -> ao
+                )
+                Right
+                (eitherCodec codec codec),
             value (AutoOpenWith "xdg-open")
           ]
       ]

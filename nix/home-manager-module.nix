@@ -24,10 +24,9 @@ in
         default = intray-cli;
       };
       config = mkOption {
+        description = "Typed settings passed by config file";
         default = { };
-        type = types.submodule {
-          options = import ../intray-cli/options.nix { inherit lib; };
-        };
+        type = import ../intray-cli/options.nix { inherit lib; };
       };
       extraConfig = mkOption {
         description = "The contents of the config file, as an attribute set. This will be translated to Yaml and put in the right place along with the rest of the options defined in this submodule.";
