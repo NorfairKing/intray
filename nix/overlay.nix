@@ -75,7 +75,24 @@ with final.haskell.lib;
 
   sqlite =
     if final.stdenv.hostPlatform.isMusl
-    then prev.sqlite.overrideAttrs (_: { dontDisableStatic = true; })
+    then
+      prev.sqlite.overrideAttrs
+        (old: {
+          dontDisableStatic = true;
+          # notify2.test races on the test harness's pointer table, because the
+          # Tcl mutex that guards it is a no-op unless TCL_THREADS is defined.
+          # It fails intermittently, in practice only on musl, so the glibc
+          # sqlite stays as it is in the binary cache.
+          # Remove this once nixpkgs' sqlite contains the upstream fix, see
+          # https://github.com/NixOS/nixpkgs/pull/580124.
+          patches = (old.patches or [ ]) ++ [
+            (final.fetchpatch {
+              url = "https://github.com/sqlite/sqlite/commit/c3e073420ff9e35ea80c783e3664e32449b5b703.patch";
+              includes = [ "src/test1.c" "test/notify2.test" ];
+              hash = "sha256-oHXttbYDq510kaYZEvoxG2zdBRN0lxeO0RvyYwwfhcE=";
+            })
+          ];
+        })
     else prev.sqlite;
 
   haskellPackages =
