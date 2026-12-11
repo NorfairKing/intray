@@ -8,5 +8,5 @@ mkDerivation {
   libraryHaskellDepends = [
     aeson autodocodec base bytestring intray-api persistent text time
   ];
-  license = "unknown";
+  license = lib.licenses.mit;
 }

@@ -7,6 +7,8 @@ cabal-version: 1.12
 name:           intray-api-gen
 version:        0.0.0.0
 synopsis:       Generators for intray-api
+license:        MIT
+license-file:   LICENSE
 build-type:     Simple
 
 library

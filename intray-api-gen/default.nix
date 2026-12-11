@@ -19,5 +19,5 @@ mkDerivation {
   ];
   testToolDepends = [ sydtest-discover ];
   description = "Generators for intray-api";
-  license = "unknown";
+  license = lib.licenses.mit;
 }

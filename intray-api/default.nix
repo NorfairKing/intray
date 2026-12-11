@@ -17,5 +17,5 @@ mkDerivation {
     validity-bytestring validity-text validity-time wai
   ];
   description = "Intray API";
-  license = "unknown";
+  license = lib.licenses.mit;
 }

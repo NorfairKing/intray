@@ -28,6 +28,6 @@ mkDerivation {
     opt-env-conf-test path path-io sydtest sydtest-wai text
   ];
   testToolDepends = [ sydtest-discover ];
-  license = "unknown";
+  license = lib.licenses.mit;
   mainProgram = "intray";
 }

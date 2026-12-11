@@ -1,5 +1,6 @@
 name: intray-client
 version: '0.0.0.0'
+license: MIT
 synopsis: Intray Client
 
 library:

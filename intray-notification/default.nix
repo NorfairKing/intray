@@ -15,6 +15,6 @@ mkDerivation {
   executableHaskellDepends = [ base ];
   testHaskellDepends = [ base opt-env-conf-test sydtest ];
   testToolDepends = [ sydtest-discover ];
-  license = "unknown";
+  license = lib.licenses.mit;
   mainProgram = "intray-notification";
 }

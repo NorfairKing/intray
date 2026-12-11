@@ -1,5 +1,6 @@
 name: intray-cli-data
 version: '0.0.0.0'
+license: MIT
 category: Intray
 
 library:

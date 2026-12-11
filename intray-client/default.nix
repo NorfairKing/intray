@@ -11,5 +11,5 @@ mkDerivation {
     servant-client servant-flatten text typed-uuid
   ];
   description = "Intray Client";
-  license = "unknown";
+  license = lib.licenses.mit;
 }

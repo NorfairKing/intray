@@ -7,6 +7,8 @@ cabal-version: 1.12
 name:           intray-api
 version:        0.0.0.0
 synopsis:       Intray API
+license:        MIT
+license-file:   LICENSE
 build-type:     Simple
 
 library
