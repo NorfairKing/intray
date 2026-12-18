@@ -42,11 +42,13 @@ executables:
   intray:
     main: Main.hs
     source-dirs: app
+    # No -N: the command-line interface does no parallel work, and starting one
+    # capability per core costs tens of milliseconds on a many-core machine.
+    # That matters because shell prompts run 'intray size' before every prompt.
     ghc-options:
     - -Wall
     - -threaded
     - -rtsopts
-    - -with-rtsopts=-N
     dependencies:
     - base
     - intray-cli
